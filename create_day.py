@@ -2,15 +2,17 @@
 """
 Advent of Code Day Creator
 
-Usage: python create_day.py <year> <day>
+Usage:
+    poetry run create_day <year> <day>
+    python create_day.py <year> <day>
 
 This script creates a new day solution file in the specified year's python directory.
 It generates a template with common imports and structure based on the year's utils.py.
 
 Examples:
+    poetry run create_day 2026 02
     python create_day.py 2024 13
     python create_day.py 2023 1
-    python create_day.py 2022 25
 """
 
 import argparse
@@ -113,9 +115,9 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
+  poetry run create_day 2026 02
   python create_day.py 2024 13
   python create_day.py 2023 1
-  python create_day.py 2022 25
         """
     )
 

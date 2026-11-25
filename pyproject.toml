@@ -1,0 +1,29 @@
+[project]
+name = "advent-of-code"
+version = "0.1.0"
+description = "Advent of Code solutions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "advent-of-code-data>=2.0",
+    "more-itertools>=10.0",
+    "z3-solver>=4.12",
+    "networkx>=3.0",
+    "tqdm>=4.0",
+    "python-levenshtein>=0.25",
+]
+
+[project.scripts]
+advent = "advent:main"
+create_day = "create_day:main"
+
+[tool.poetry]
+packages = [
+    { include = "advent.py" },
+    { include = "create_day.py" },
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

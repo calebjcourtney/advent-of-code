@@ -2,15 +2,17 @@
 """
 Advent of Code Runner
 
-Usage: python advent.py <year> <day>
+Usage:
+    poetry run advent <year> <day>
+    python advent.py <year> <day>
 
 This script allows you to run any Advent of Code solution from the root directory.
 It dynamically imports and executes the appropriate day module.
 
 Examples:
+    poetry run advent 2025 12
     python advent.py 2024 13
     python advent.py 2023 1
-    python advent.py 2022 25
 """
 
 import sys
@@ -90,7 +92,7 @@ def run_day(year, day):
 def main():
     """Main entry point for the script."""
     if len(sys.argv) != 3:
-        print("Usage: python advent.py <year> <day>")
+        print("Usage: poetry run advent <year> <day>")
         print("\nAvailable years and days:")
 
         available_years = find_available_years()
@@ -100,8 +102,8 @@ def main():
                 print(f"  {year}: days {min(days)}-{max(days)}")
 
         print(f"\nExamples:")
+        print(f"  poetry run advent 2025 12")
         print(f"  python advent.py 2024 13")
-        print(f"  python advent.py 2023 1")
         return 1
 
     try:
