@@ -22,6 +22,7 @@ def get_data(day: str) -> str:
         data = open("{}/inputs/input{}.txt".format(input_dir, day), "r").read().rstrip()
     except FileNotFoundError:
         puzzle = Puzzle(year=YEAR, day=int(day))
+        os.makedirs("{}/inputs".format(input_dir), exist_ok=True)
         with open("{}/inputs/input{}.txt".format(input_dir, day), "w+") as saveFile:
             saveFile.write(puzzle.input_data)
 
