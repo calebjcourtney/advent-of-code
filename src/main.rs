@@ -2,6 +2,7 @@ use clap::Parser;
 use std::path::Path;
 
 mod y2025;
+mod y2026;
 
 #[derive(Parser, Debug)]
 #[command(name = "advent")]
@@ -35,6 +36,7 @@ fn main() {
 
     match args.year {
         2025 => y2025::run_day(args.day),
+        2026 => y2026::run_day(args.day),
         _ => {
             eprintln!("Error: Year {} not yet implemented.", args.year);
             std::process::exit(1);
