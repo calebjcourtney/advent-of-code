@@ -1,29 +1,23 @@
 from utils import get_line_data
 from utils import get_nums
 from utils import timeit
-from utils import Point
 
 from itertools import permutations
 
 
 @timeit
 def part_one(data):
-    total = 0
-    for line in data:
-        total += max(line) - min(line)
-
-    return total
+    return sum(max(line) - min(line) for line in data)
 
 
 @timeit
 def part_two(data):
-    total = 0
-    for line in data:
-        for a, b in permutations(line, 2):
-            if a == (a // b) * b:
-                total += a // b
-
-    return total
+    return sum(
+        a // b
+        for line in data
+        for a, b in permutations(line, 2)
+        if a == (a // b) * b
+    )
 
 
 @timeit
