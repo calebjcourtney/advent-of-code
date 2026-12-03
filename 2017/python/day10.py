@@ -1,47 +1,61 @@
-from utils import get_data
-from utils import get_line_data
-from utils import get_int_data
-from utils import parse_grid
-from utils import timeit
-from utils import Point
-
 from collections import deque
 
+from utils import get_data
+from utils import timeit
 
-@timeit
-def part_one(data):
+SUFFIX = [17, 31, 73, 47, 23]
+
+
+def knot(lengths, rounds=1, size=256):
     skip = 0
     rotations = 0
-    nums = list(range(256))
-    for l in data:
-        nums[:l + 1] = nums[:l + 1][::-1]
+    nums = list(range(size))
 
-        rot = l + skip
-        nums = deque(nums)
-        nums.rotate(-rot)
-        nums = list(nums)
+    for _ in range(rounds):
+        for length in lengths:
+            nums[:length] = nums[:length][::-1]
 
-        rotations += rot
-        skip += 1
+            rot = length + skip
+            nums = deque(nums)
+            nums.rotate(-rot)
+            nums = list(nums)
+
+            rotations += rot
+            skip += 1
 
     nums = deque(nums)
     nums.rotate(rotations)
+    return list(nums)
+
+
+@timeit
+def part_one(lengths):
+    nums = knot(lengths)
     return nums[0] * nums[1]
 
 
 @timeit
 def part_two(data):
-    for line in data:
-        pass
+    lengths = [ord(char) for char in data] + SUFFIX
+    sparse = knot(lengths, rounds=64)
+
+    dense = []
+    for start in range(0, 256, 16):
+        value = 0
+        for number in sparse[start:start + 16]:
+            value ^= number
+        dense.append(value)
+
+    return "".join(f"{value:02x}" for value in dense)
 
 
 @timeit
 def main():
-    lengths = list(map(int, get_data("10").split(',')))
+    data = get_data("10")
+    lengths = list(map(int, data.split(",")))
 
     p1_result = part_one(lengths)
     print(p1_result)
 
-    p2_result = part_two(lengths)
+    p2_result = part_two(data)
     print(p2_result)
-
