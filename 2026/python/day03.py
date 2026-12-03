@@ -26,27 +26,31 @@ def part_one(points):
 
 @timeit
 def part_two(points):
-    point_set = set(points)
-    total = 0
-    for a, b in combinations(point_set, 2):
-        dx = b.x - a.x
-        dy = b.y - a.y
-        for rx, ry in ((-dy, dx), (dy, -dx)):
-            c = Point(a.x + rx, a.y + ry)
-            d = Point(b.x + rx, b.y + ry)
-            total += c in point_set and d in point_set
+    point_set = {Point(p.x, p.y) for p in points}
+    rotated = 0
+    for (x1, y1), (x2, y2) in combinations(point_set, 2):
+        dx, dy = x2 - x1, y2 - y1
+        if dx < 0:
+            x1, y1, x2, y2 = x2, y2, x1, y1
+            dx, dy = -dx, -dy
+        if (
+            dx > 0
+            and dy > 0
+            and Point(x1 - dy, y1 + dx) in point_set
+            and Point(x2 - dy, y2 + dx) in point_set
+        ):
+            rotated += 1
 
-    return total // 4
+    return rotated
 
 
 @timeit
 def main():
     data = get_data("03")
     grid = parse_grid(data, keep_values = "#")
-    data = grid.keys()
 
     p1_result = part_one(grid)
     print(p1_result)
 
-    p2_result = part_two(data)
+    p2_result = part_two(grid) + p1_result
     print(p2_result)
