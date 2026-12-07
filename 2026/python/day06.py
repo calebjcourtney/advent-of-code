@@ -2,26 +2,7 @@ from utils import get_line_data
 from utils import timeit
 from utils import Point
 
-import networkx as nx
-
 from collections import defaultdict
-
-
-def build_graph(lines):
-    graph = nx.Graph()
-    for line in lines:
-        light, connections = line.split("-")
-        for other in connections.split(","):
-            graph.add_edge(int(light), int(other))
-
-    return graph
-
-
-@timeit
-def part_one(lines):
-    graph = build_graph(lines)
-    middle = nx.center(graph)
-    return middle[0]
 
 
 def wires(lines):
@@ -87,8 +68,13 @@ def find_light(grid, anchors, target):
 
 
 @timeit
-def part_two(lines):
-    grid = build_grid(wires(lines))
+def part_one(grid):
+    span = max(point.x for point in grid)
+    return grid[Point(span // 2, span // 2)]
+
+
+@timeit
+def part_two(grid):
     spot = find_light(
         grid,
         {
@@ -104,11 +90,12 @@ def part_two(lines):
 @timeit
 def main():
     data = get_line_data("06")
+    grid = build_grid(wires(data))
 
-    p1_result = part_one(data)
+    p1_result = part_one(grid)
     print(p1_result)
 
-    p2_result = part_two(data)
+    p2_result = part_two(grid)
     print(p2_result)
 
 
